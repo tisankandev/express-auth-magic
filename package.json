@@ -1,7 +1,7 @@
 {
   "name": "express-auth-magic",
   "version": "2.0.0",
-  "description": "\"express-auth-magic\" is a comprehensive middleware package designed to seamlessly integrate user authentication into your Express.js applications, providing a magical experience for developers. This package supports various authentication strategies, including JSON Web Tokens (JWT), OAuth, and session-based authentication.",
+  "description": "JWT and session authentication for Express with the security defaults set. Pinned JWT algorithms, Bearer header and cookie support, refresh tokens.",
   "main": "src/index.js",
   "scripts": {
     "test": "node --test test/jwt.js test/session.test.js"
@@ -11,12 +11,17 @@
     "authentication",
     "auth",
     "jwt",
-    "oauth",
     "session",
     "middleware",
     "nodejs",
     "passport-alternative",
-    "security"
+    "security",
+    "express-middleware",
+    "jwt-authentication",
+    "bearer-token",
+    "api-security",
+    "access-token",
+    "refresh-token"
   ],
   "author": {
     "name": "Tisankan Jeyakumar",
