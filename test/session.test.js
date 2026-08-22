@@ -1,4 +1,5 @@
-const assert = require('assert');
+const { describe, it } = require('node:test');
+const assert = require('node:assert/strict');
 const express = require('express');
 const supertest = require('supertest');
 const session = require('express-session');
