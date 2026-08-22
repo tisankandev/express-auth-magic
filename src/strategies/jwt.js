@@ -13,6 +13,23 @@ const verifyToken = (token, secret, options = {}) => {
     return jwt.verify(token, secret, { ...options, algorithms });
 };
 
+// Most json apis send the token as `Authorization: Bearer <token>`, browsers
+// that keep it in a httpOnly cookie send it as a cookie. Both are read, header
+// first, so this works either way without the caller configuring anything.
+//
+// req.cookies only exists once cookie-parser has run, so it is guarded. A host
+// that forgot to mount cookie-parser gets a clean 401 rather than a crash on
+// reading .jwt off undefined.
+const readToken = (req) => {
+    const header = req.headers && req.headers.authorization;
+
+    if (header && header.startsWith('Bearer ')) {
+        return header.slice('Bearer '.length).trim();
+    }
+
+    return (req.cookies && req.cookies.jwt) || null;
+};
+
 const jwtStrategy = (jwtSecret, options = {}) => {
     if (!jwtSecret) {
         throw new Error('jwtStrategy requires a jwtSecret');
@@ -21,10 +38,7 @@ const jwtStrategy = (jwtSecret, options = {}) => {
     const router = express.Router();
 
     router.use((req, res, next) => {
-        // req.cookies only exists once cookie-parser has run. Guard it so a
-        // host that forgot to mount cookie-parser gets a clean 401 instead
-        // of a crash on reading .jwt off undefined.
-        const token = req.cookies && req.cookies.jwt;
+        const token = readToken(req);
 
         if (!token) {
             return res.status(401).json({ error: 'Unauthorized' });
@@ -77,4 +91,5 @@ const refreshTokenHandler = (jwtSecret, refreshSecret, options = {}) => {
 
 module.exports = jwtStrategy;
 module.exports.verifyToken = verifyToken;
+module.exports.readToken = readToken;
 module.exports.refreshTokenHandler = refreshTokenHandler;

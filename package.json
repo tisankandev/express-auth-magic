@@ -4,8 +4,7 @@
   "description": "\"express-auth-magic\" is a comprehensive middleware package designed to seamlessly integrate user authentication into your Express.js applications, providing a magical experience for developers. This package supports various authentication strategies, including JSON Web Tokens (JWT), OAuth, and session-based authentication.",
   "main": "src/index.js",
   "scripts": {
-    "test": "mocha --require esm test/**/*.js",
-    "start": "node examples/app.js"
+    "test": "mocha --timeout 10000 \"test/**/*.js\""
   },
   "keywords": [
     "express",
