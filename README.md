@@ -13,6 +13,7 @@
 [![last commit](https://img.shields.io/github/last-commit/Tisankan-dev/express-auth-magic?style=flat-square&logo=github&color=orange)](https://github.com/Tisankan-dev/express-auth-magic/commits/main)
 [![issues](https://img.shields.io/github/issues/Tisankan-dev/express-auth-magic?style=flat-square&logo=github)](https://github.com/Tisankan-dev/express-auth-magic/issues)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square&logo=github)](CONTRIBUTING.md)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20this%20work-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/tisankanj)
 
 </div>
 
