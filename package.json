@@ -1,6 +1,6 @@
 {
   "name": "express-auth-magic",
-  "version": "1.0.3",
+  "version": "1.0.6",
   "description": "\"express-auth-magic\" is a comprehensive middleware package designed to seamlessly integrate user authentication into your Express.js applications, providing a magical experience for developers. This package supports various authentication strategies, including JSON Web Tokens (JWT), OAuth, and session-based authentication.",
   "main": "src/index.js",
   "scripts": {
@@ -10,11 +10,20 @@
   "keywords": [
     "express",
     "authentication",
-    "middleware",
+    "auth",
     "jwt",
-    "session"
+    "oauth",
+    "session",
+    "middleware",
+    "nodejs",
+    "passport-alternative",
+    "security"
   ],
-  "author": "Tisankan",
+  "author": {
+    "name": "Tisankan Jeyakumar",
+    "email": "hello@tisankan.dev",
+    "url": "https://tisankan.dev"
+  },
   "license": "MIT",
   "dependencies": {
     "cookie-parser": "^1.4.6",
@@ -25,5 +34,18 @@
   "devDependencies": {
     "mocha": "^9.1.3",
     "supertest": "^6.1.3"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tisankan-dev/express-auth-magic.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Tisankan-dev/express-auth-magic/issues"
+  },
+  "homepage": "https://github.com/Tisankan-dev/express-auth-magic#readme",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ]
 }
